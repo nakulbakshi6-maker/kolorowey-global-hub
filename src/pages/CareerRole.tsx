@@ -5,7 +5,24 @@ import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
-import { CAREERS_EMAIL, getApplicationHref, getCareerRole } from "@/lib/careers";
+import { CAREERS_EMAIL, getApplicationHref, getCareerRole, type CareerSection } from "@/lib/careers";
+
+const RoleSection = ({ section }: { section: CareerSection }) => (
+  <section className="grid gap-8 border-b border-border py-12 md:grid-cols-[minmax(12rem,0.7fr)_minmax(0,1.3fr)] md:gap-16 md:py-16" aria-label={section.title}>
+    <h2 className="text-2xl font-extrabold md:text-3xl">{section.title}</h2>
+    <div className="space-y-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+      {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      {section.items && <ul className="space-y-4">
+        {section.items.map((item) => (
+          <li key={item} className="flex gap-3">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+            {item}
+          </li>
+        ))}
+      </ul>}
+    </div>
+  </section>
+);
 
 const CareerRole = () => {
   const { slug } = useParams();
@@ -37,6 +54,7 @@ const CareerRole = () => {
             >
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-accent">Careers at Kolorowey</p>
               <h1 className="max-w-4xl text-balance text-3xl font-extrabold leading-tight md:text-5xl">{role.title}</h1>
+              {role.tagline && <p className="mt-5 max-w-3xl text-base font-semibold leading-relaxed md:text-lg">{role.tagline}</p>}
               <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">{role.summary}</p>
               <Button asChild size="lg" className="mt-7 rounded-full group">
                 <a href={getApplicationHref(role)}>
@@ -53,14 +71,14 @@ const CareerRole = () => {
                   <div><dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Location</dt><dd className="mt-1 text-sm font-medium">{role.location}</dd></div>
                 </div>
               )}
-              <div className="flex items-start gap-3">
+              {role.workingModel && <div className="flex items-start gap-3">
                 <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 <div><dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Working model</dt><dd className="mt-1 text-sm font-medium">{role.workingModel}</dd></div>
-              </div>
-              <div className="flex items-start gap-3">
+              </div>}
+              {role.engagement && <div className="flex items-start gap-3">
                 <BriefcaseBusiness className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 <div><dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Engagement</dt><dd className="mt-1 text-sm font-medium">{role.engagement}</dd></div>
-              </div>
+              </div>}
               {role.experience && (
                 <div className="flex items-start gap-3">
                   <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
@@ -72,6 +90,7 @@ const CareerRole = () => {
         </section>
 
         <div className="container mx-auto max-w-7xl px-6">
+          {role.introSections?.map((section) => <RoleSection key={section.title} section={section} />)}
           <section className="grid gap-8 border-b border-border py-12 md:grid-cols-[minmax(12rem,0.7fr)_minmax(0,1.3fr)] md:gap-16 md:py-16" aria-labelledby="responsibilities-title">
             <div>
               <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">The role</p>
@@ -92,15 +111,19 @@ const CareerRole = () => {
               <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">What you bring</p>
               <h2 id="requirements-title" className="text-2xl font-extrabold md:text-3xl">Requirements</h2>
             </div>
-            <ul className="space-y-4">
-              {role.requirements.map((requirement) => (
+            <div>
+              <ul className="space-y-4">
+                {role.requirements.map((requirement) => (
                 <li key={requirement} className="flex gap-3 text-sm leading-relaxed text-muted-foreground md:text-base">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-highlight" aria-hidden="true" />
                   {requirement}
                 </li>
-              ))}
-            </ul>
+                ))}
+              </ul>
+              {role.requirementNote && <p className="mt-6 text-sm leading-relaxed text-muted-foreground md:text-base">{role.requirementNote}</p>}
+            </div>
           </section>
+          {role.additionalSections?.map((section) => <RoleSection key={section.title} section={section} />)}
         </div>
 
         <section className="bg-secondary/30 py-12 md:py-16" aria-labelledby="apply-title">

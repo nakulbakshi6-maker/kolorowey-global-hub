@@ -11,7 +11,7 @@ const Careers = () => (
   <div className="min-h-screen bg-background">
     <SEOHead
       title="Careers at Kolorowey | Build what’s next in AdTech"
-      description="Explore roles in Ad Operations, finance, and legal at Kolorowey. Join the people connecting publishers, demand partners, and technology across programmatic advertising."
+      description="Explore roles in Ad Operations, finance, legal, and publisher development at Kolorowey. Join the people connecting the programmatic advertising ecosystem."
       canonical="https://kolorowey.com/careers"
     />
     <Header />
@@ -39,10 +39,10 @@ const Careers = () => (
           </motion.div>
 
           <div className="flex items-end gap-4 border-t border-border pt-5 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
-            <span className="gradient-text text-6xl font-extrabold leading-none" aria-hidden="true">03</span>
+            <span className="gradient-text text-6xl font-extrabold leading-none" aria-hidden="true">{String(careerRoles.length).padStart(2, "0")}</span>
             <div className="pb-1">
               <p className="text-sm font-bold text-foreground">Open roles</p>
-              <p className="mt-1 text-sm text-muted-foreground">Operations · Finance · Legal</p>
+              <p className="mt-1 text-sm text-muted-foreground">Operations · Finance · Legal · Partnerships</p>
             </div>
           </div>
         </div>
@@ -89,16 +89,16 @@ const Careers = () => (
                       <dd>{role.location}</dd>
                     </div>
                   )}
-                  <div className="flex items-start gap-2.5">
+                  {role.workingModel && <div className="flex items-start gap-2.5">
                     <dt className="sr-only">Working model</dt>
                     <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                     <dd>{role.workingModel}</dd>
-                  </div>
-                  <div className="flex items-start gap-2.5">
+                  </div>}
+                  {role.engagement && <div className="flex items-start gap-2.5">
                     <dt className="sr-only">Engagement</dt>
                     <BriefcaseBusiness className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                     <dd>{role.engagement}</dd>
-                  </div>
+                  </div>}
                   {role.experience && (
                     <div className="flex items-start gap-2.5">
                       <dt className="sr-only">Experience</dt>

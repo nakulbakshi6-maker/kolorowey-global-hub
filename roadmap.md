@@ -1,3 +1,4 @@
-- [x] Define all three role listings and full details in one shared source.
-- [ ] Build the Careers overview and individual role pages; connect navigation, footer, and sitemap.
-- [ ] Verify role pages, email application links, tests, and responsive layout.
+- [x] Define all four role listings and full details in one shared source.
+- [x] Build the Careers overview and individual role pages; connect navigation, footer, and sitemap.
+- [x] Verify role pages, email application links, tests, and responsive layout.
+- [x] Add the uploaded Account Executive opening, full description, and sitemap entry without inventing unspecified job metadata.
