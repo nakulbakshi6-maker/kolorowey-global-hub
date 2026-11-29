@@ -149,7 +149,6 @@ const Careers = () => (
             <p className="mt-2 text-muted-foreground">
               Introduce yourself at <a className="font-semibold text-foreground underline decoration-accent/50 underline-offset-4" href={`mailto:${CAREERS_EMAIL}`}>{CAREERS_EMAIL}</a>.
             </p>
-            <p className="mt-3 text-sm font-semibold text-foreground">Kolorowey People</p>
           </div>
           <Button asChild variant="outline" size="lg" className="w-fit rounded-full">
             <a href={`mailto:${CAREERS_EMAIL}`}>
