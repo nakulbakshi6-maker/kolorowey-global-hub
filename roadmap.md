@@ -4,3 +4,4 @@
 - [x] Add the uploaded Account Executive opening, full description, and sitemap entry without inventing unspecified job metadata.
 - [x] Reorder Careers roles as requested, remove decorative card-header icons, and verify page consistency.
 - [x] Add Remote location, Remote working model, and Full time engagement to role 01 (Account Executive).
+- [x] Set every Careers role location to India, New Delhi.

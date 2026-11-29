@@ -29,7 +29,7 @@ export const careerRoles: CareerRole[] = [
   {
     slug: "account-executive-publisher-development-supply-partnerships",
     title: "Account Executive – Publisher Development & Supply Partnerships",
-    location: "Remote",
+    location: "India, New Delhi",
     workingModel: "Remote",
     engagement: "Full time",
     experience: "1–4 years",
@@ -112,7 +112,7 @@ export const careerRoles: CareerRole[] = [
   {
     slug: "ad-operations-specialist-supply-side",
     title: "Ad Operations Specialist — Supply Side",
-    location: "New Delhi",
+    location: "India, New Delhi",
     workingModel: "Hybrid; remote may be considered for the right candidate",
     engagement: "Full-time",
     experience: "2+ years in supply-side AdOps",
@@ -140,6 +140,7 @@ export const careerRoles: CareerRole[] = [
   {
     slug: "bookkeeper",
     title: "Bookkeeper",
+    location: "India, New Delhi",
     workingModel: "Remote-first, with periodic office days as required",
     engagement: "Full-time",
     experience: "6 months to 2 years",
@@ -167,7 +168,7 @@ export const careerRoles: CareerRole[] = [
   {
     slug: "legal-counsel-adtech-commercial-data-privacy",
     title: "Legal Counsel — AdTech, Commercial & Data Privacy",
-    location: "India",
+    location: "India, New Delhi",
     workingModel: "Remote / hybrid",
     engagement: "Long-term retainer",
     summary:

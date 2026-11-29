@@ -39,11 +39,19 @@ describe("Careers listings", () => {
     expect(getCareerRole("account-executive-publisher-development-supply-partnerships")?.experience).toBe("1–4 years");
   });
 
-  it("lists the supplied location, working model, and engagement for the Account Executive opening", () => {
+  it("lists the supplied working model and engagement for the Account Executive opening", () => {
     const role = getCareerRole("account-executive-publisher-development-supply-partnerships");
     expect(role).toBeDefined();
-    expect(role?.location).toBe("Remote");
     expect(role?.workingModel).toBe("Remote");
     expect(role?.engagement).toBe("Full time");
+  });
+
+  it("lists India, New Delhi as the location for every opening", () => {
+    expect(careerRoles.map((role) => role.location)).toEqual([
+      "India, New Delhi",
+      "India, New Delhi",
+      "India, New Delhi",
+      "India, New Delhi",
+    ]);
   });
 });
