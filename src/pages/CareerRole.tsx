@@ -133,7 +133,7 @@ const CareerRole = () => {
               <h2 id="apply-title" className="text-2xl font-extrabold md:text-3xl">Start a conversation.</h2>
               <p className="mt-3 leading-relaxed text-muted-foreground">
                 Send your CV or résumé and a brief introduction to{" "}
-                <a className="font-semibold text-foreground underline decoration-accent/50 underline-offset-4" href={`mailto:${CAREERS_EMAIL}`}>{CAREERS_EMAIL}</a>.
+                <a className="font-semibold text-foreground underline decoration-accent/50 underline-offset-4" href={getApplicationHref(role)}>{CAREERS_EMAIL}</a>.
               </p>
             </div>
             <Button asChild size="lg" className="w-fit shrink-0 rounded-full group">

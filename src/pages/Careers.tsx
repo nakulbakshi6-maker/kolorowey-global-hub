@@ -1,4 +1,4 @@
-import { ArrowRight, BriefcaseBusiness, Building2, Clock3, MapPin, MoveUpRight } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Building2, Clock3, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -42,7 +42,7 @@ const Careers = () => (
             <span className="gradient-text text-6xl font-extrabold leading-none" aria-hidden="true">{String(careerRoles.length).padStart(2, "0")}</span>
             <div className="pb-1">
               <p className="text-sm font-bold text-foreground">Open roles</p>
-              <p className="mt-1 text-sm text-muted-foreground">Operations · Finance · Legal · Partnerships</p>
+              <p className="mt-1 text-sm text-muted-foreground">Partnerships · Operations · Finance · Legal</p>
             </div>
           </div>
         </div>
@@ -60,7 +60,7 @@ const Careers = () => (
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2">
             {careerRoles.map((role, index) => (
               <motion.article
                 key={role.slug}
@@ -70,12 +70,9 @@ const Careers = () => (
                 transition={{ duration: 0.45, delay: index * 0.08 }}
                 className="flex h-full flex-col rounded-xl border border-border bg-card p-6 transition-colors hover:border-accent/40 md:p-7"
               >
-                <div className="mb-6 flex items-center justify-between">
+                <div className="mb-6">
                   <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                     Role 0{index + 1}
-                  </span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary text-primary" aria-hidden="true">
-                    {index === 0 ? <Building2 size={19} /> : index === 1 ? <BriefcaseBusiness size={19} /> : <MoveUpRight size={19} />}
                   </span>
                 </div>
                 <h3 className="text-xl font-bold leading-snug">{role.title}</h3>
@@ -125,7 +122,7 @@ const Careers = () => (
         </div>
       </section>
 
-      <section className="border-y border-border bg-secondary/30 py-14 md:py-18" aria-labelledby="open-application-title">
+      <section className="border-y border-border bg-secondary/30 py-14 md:py-20" aria-labelledby="open-application-title">
         <div className="container mx-auto flex max-w-7xl flex-col gap-6 px-6 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">Kolorowey People</p>

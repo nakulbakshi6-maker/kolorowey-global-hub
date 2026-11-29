@@ -2,3 +2,4 @@
 - [x] Build the Careers overview and individual role pages; connect navigation, footer, and sitemap.
 - [x] Verify role pages, email application links, tests, and responsive layout.
 - [x] Add the uploaded Account Executive opening, full description, and sitemap entry without inventing unspecified job metadata.
+- [x] Reorder Careers roles as requested, remove decorative card-header icons, and verify page consistency.

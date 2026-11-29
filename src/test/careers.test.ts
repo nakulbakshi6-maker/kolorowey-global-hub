@@ -6,6 +6,15 @@ describe("Careers listings", () => {
     expect(careerRoles).toHaveLength(4);
   });
 
+  it("lists Account Executive first, Ad Operations second, Bookkeeper third, and Legal Counsel fourth", () => {
+    expect(careerRoles.map((role) => role.slug)).toEqual([
+      "account-executive-publisher-development-supply-partnerships",
+      "ad-operations-specialist-supply-side",
+      "bookkeeper",
+      "legal-counsel-adtech-commercial-data-privacy",
+    ]);
+  });
+
   it("sends every application to the approved Careers email address", () => {
     expect(CAREERS_EMAIL).toBe("people@kolorowey.com");
     expect(careerRoles.every((role) => getApplicationHref(role).startsWith("mailto:people@kolorowey.com?"))).toBe(true);
@@ -13,16 +22,16 @@ describe("Careers listings", () => {
 
   it("keeps the requested role-specific email subjects", () => {
     expect(careerRoles.map((role) => role.applySubject)).toEqual([
+      "Application – Account Executive – Publisher Development & Supply Partnerships",
       "Application – Ad Operations Specialist – Supply Side",
       "Application – Bookkeeper",
       "Application – Legal Counsel",
-      "Application – Account Executive – Publisher Development & Supply Partnerships",
     ]);
     expect(careerRoles.map((role) => new URL(getApplicationHref(role)).searchParams.get("subject"))).toEqual([
+      "Application – Account Executive – Publisher Development & Supply Partnerships",
       "Application – Ad Operations Specialist – Supply Side",
       "Application – Bookkeeper",
       "Application – Legal Counsel",
-      "Application – Account Executive – Publisher Development & Supply Partnerships",
     ]);
   });
 

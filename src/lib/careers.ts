@@ -27,6 +27,86 @@ export const CAREERS_EMAIL = "people@kolorowey.com";
 
 export const careerRoles: CareerRole[] = [
   {
+    slug: "account-executive-publisher-development-supply-partnerships",
+    title: "Account Executive – Publisher Development & Supply Partnerships",
+    experience: "1–4 years",
+    tagline: "Build Partnerships. Unlock Publisher Revenue. Drive the Next Phase of AdTech Growth.",
+    summary:
+      "Own publisher partnerships across India and international markets — from prospecting and pitching monetisation solutions to negotiating commercials, closing partnerships and growing accounts.",
+    introSections: [
+      {
+        title: "About Kolorowey",
+        paragraphs: [
+          "Kolorowey Media is a growing AdTech and programmatic advertising company building a global publisher monetisation and advertising ecosystem. We work with publishers, digital media companies, apps and content platforms to unlock revenue through programmatic advertising, display, video, CTV and other emerging advertising formats.",
+          "We are expanding our global supply network and looking for an ambitious, commercially driven professional who can represent Kolorowey confidently, acquire new publisher partnerships and build a strong, sustainable business pipeline.",
+        ],
+      },
+      {
+        title: "The Opportunity",
+        paragraphs: [
+          "This is not a routine sales role. You will be at the forefront of Kolorowey's supply-side business development, building relationships with publishers, digital media networks and app owners across India and international markets.",
+          "You will own the partnership journey — from identifying prospects and initiating conversations to pitching monetisation solutions, negotiating commercials, closing partnerships and ensuring long-term account growth.",
+        ],
+      },
+    ],
+    responsibilities: [
+      "New Business Acquisition: Identify, prospect and onboard publishers, website owners, app developers and digital media networks.",
+      "Strategic Partnerships: Build relationships with publisher decision-makers, monetisation heads, revenue managers and business leaders.",
+      "Sales Pipeline Management: Maintain a healthy pipeline, manage outreach sequences, track opportunities and consistently move prospects towards closure.",
+      "Commercial Negotiations: Lead discussions around revenue shares, CPMs, inventory volumes, monetisation models and partnership agreements.",
+      "Market Expansion: Identify new publisher segments, geographies and supply opportunities to expand Kolorowey's global footprint.",
+      "Relationship Management: Build lasting partnerships, maintain regular communication and identify opportunities to grow existing accounts.",
+      "Internal Collaboration: Work closely with Ad Operations, Demand and Product teams to ensure smooth onboarding and successful monetisation.",
+      "Market Intelligence: Track competitor offerings, publisher requirements and industry developments to identify new business opportunities.",
+    ],
+    requirements: [
+      "1–4 years of experience in B2B sales, business development, digital media, AdTech, programmatic advertising or publisher partnerships.",
+      "Strong communication, presentation and negotiation skills.",
+      "Confidence in pitching solutions to senior decision-makers.",
+      "Ability to independently identify prospects, initiate conversations and close business.",
+      "A commercially minded individual who understands that sales is about building relationships and delivering measurable business outcomes.",
+      "Strong ownership, persistence, curiosity and a hunger to achieve targets.",
+      "Familiarity with digital publishers, advertising networks, monetisation platforms, SSPs, DSPs or programmatic advertising will be an advantage.",
+    ],
+    requirementNote: "Important: We value sales ability, ownership and business acumen over jargon-heavy AdTech knowledge. Candidates with strong B2B sales experience and a willingness to learn the programmatic ecosystem are encouraged to apply.",
+    additionalSections: [
+      {
+        title: "What Makes This Opportunity Exciting?",
+        items: [
+          "Own Your Market: Take ownership of publisher acquisition and build your own portfolio of strategic accounts.",
+          "Performance-Linked Earnings: Competitive compensation with attractive, performance-linked incentives tied to business growth.",
+          "Global Exposure: Work with publishers and media businesses across international markets.",
+          "Entrepreneurial Environment: Work closely with leadership and directly contribute to the company's growth strategy.",
+          "Learn a High-Growth Industry: Develop expertise in AdTech, programmatic advertising, digital monetisation and the global media ecosystem.",
+          "Career Progression: Opportunity to grow into Senior Account Executive, Publisher Development Manager and leadership roles as the business scales.",
+        ],
+      },
+      {
+        title: "What Success Looks Like",
+        paragraphs: ["We are looking for someone who can:"],
+        items: [
+          "Consistently generate qualified publisher opportunities.",
+          "Build and maintain a healthy, well-organised sales pipeline.",
+          "Convert prospects into active publisher partnerships.",
+          "Deliver quality supply with genuine monetisation potential.",
+          "Build strong relationships that translate into recurring business.",
+          "Contribute directly to Kolorowey's revenue and supply-side expansion.",
+        ],
+      },
+      {
+        title: "Your Growth. Our Ambition.",
+        paragraphs: [
+          "At Kolorowey, you won't just be selling an advertising solution. You will be building relationships, opening new markets and helping shape a growing AdTech business.",
+          "If you are ambitious, persuasive, commercially sharp and excited by the opportunity to build something meaningful, we want to hear from you.",
+          "Join Kolorowey. Build Partnerships. Create Impact. Grow With Us.",
+        ],
+      },
+    ],
+    applySubject: "Application – Account Executive – Publisher Development & Supply Partnerships",
+    metaTitle: "Account Executive – Publisher Development & Supply Partnerships | Kolorowey Careers",
+    metaDescription: "Build publisher partnerships at Kolorowey across India and international markets. Explore an Account Executive opportunity for professionals with 1–4 years of experience.",
+  },
+  {
     slug: "ad-operations-specialist-supply-side",
     title: "Ad Operations Specialist — Supply Side",
     location: "New Delhi",
@@ -109,86 +189,7 @@ export const careerRoles: CareerRole[] = [
     metaDescription:
       "Advise Kolorowey on AdTech commercial agreements, programmatic operations, data privacy, and legal risk in India and internationally.",
   },
-  {
-    slug: "account-executive-publisher-development-supply-partnerships",
-    title: "Account Executive – Publisher Development & Supply Partnerships",
-    experience: "1–4 years",
-    tagline: "Build Partnerships. Unlock Publisher Revenue. Drive the Next Phase of AdTech Growth.",
-    summary:
-      "Own publisher partnerships across India and international markets — from prospecting and pitching monetisation solutions to negotiating commercials, closing partnerships and growing accounts.",
-    introSections: [
-      {
-        title: "About Kolorowey",
-        paragraphs: [
-          "Kolorowey Media is a growing AdTech and programmatic advertising company building a global publisher monetisation and advertising ecosystem. We work with publishers, digital media companies, apps and content platforms to unlock revenue through programmatic advertising, display, video, CTV and other emerging advertising formats.",
-          "We are expanding our global supply network and looking for an ambitious, commercially driven professional who can represent Kolorowey confidently, acquire new publisher partnerships and build a strong, sustainable business pipeline.",
-        ],
-      },
-      {
-        title: "The Opportunity",
-        paragraphs: [
-          "This is not a routine sales role. You will be at the forefront of Kolorowey's supply-side business development, building relationships with publishers, digital media networks and app owners across India and international markets.",
-          "You will own the partnership journey — from identifying prospects and initiating conversations to pitching monetisation solutions, negotiating commercials, closing partnerships and ensuring long-term account growth.",
-        ],
-      },
-    ],
-    responsibilities: [
-      "New Business Acquisition: Identify, prospect and onboard publishers, website owners, app developers and digital media networks.",
-      "Strategic Partnerships: Build relationships with publisher decision-makers, monetisation heads, revenue managers and business leaders.",
-      "Sales Pipeline Management: Maintain a healthy pipeline, manage outreach sequences, track opportunities and consistently move prospects towards closure.",
-      "Commercial Negotiations: Lead discussions around revenue shares, CPMs, inventory volumes, monetisation models and partnership agreements.",
-      "Market Expansion: Identify new publisher segments, geographies and supply opportunities to expand Kolorowey's global footprint.",
-      "Relationship Management: Build lasting partnerships, maintain regular communication and identify opportunities to grow existing accounts.",
-      "Internal Collaboration: Work closely with Ad Operations, Demand and Product teams to ensure smooth onboarding and successful monetisation.",
-      "Market Intelligence: Track competitor offerings, publisher requirements and industry developments to identify new business opportunities.",
-    ],
-    requirements: [
-      "1–4 years of experience in B2B sales, business development, digital media, AdTech, programmatic advertising or publisher partnerships.",
-      "Strong communication, presentation and negotiation skills.",
-      "Confidence in pitching solutions to senior decision-makers.",
-      "Ability to independently identify prospects, initiate conversations and close business.",
-      "A commercially minded individual who understands that sales is about building relationships and delivering measurable business outcomes.",
-      "Strong ownership, persistence, curiosity and a hunger to achieve targets.",
-      "Familiarity with digital publishers, advertising networks, monetisation platforms, SSPs, DSPs or programmatic advertising will be an advantage.",
-    ],
-    requirementNote: "Important: We value sales ability, ownership and business acumen over jargon-heavy AdTech knowledge. Candidates with strong B2B sales experience and a willingness to learn the programmatic ecosystem are encouraged to apply.",
-    additionalSections: [
-      {
-        title: "What Makes This Opportunity Exciting?",
-        items: [
-          "Own Your Market: Take ownership of publisher acquisition and build your own portfolio of strategic accounts.",
-          "Performance-Linked Earnings: Competitive compensation with attractive, performance-linked incentives tied to business growth.",
-          "Global Exposure: Work with publishers and media businesses across international markets.",
-          "Entrepreneurial Environment: Work closely with leadership and directly contribute to the company's growth strategy.",
-          "Learn a High-Growth Industry: Develop expertise in AdTech, programmatic advertising, digital monetisation and the global media ecosystem.",
-          "Career Progression: Opportunity to grow into Senior Account Executive, Publisher Development Manager and leadership roles as the business scales.",
-        ],
-      },
-      {
-        title: "What Success Looks Like",
-        paragraphs: ["We are looking for someone who can:"],
-        items: [
-          "Consistently generate qualified publisher opportunities.",
-          "Build and maintain a healthy, well-organised sales pipeline.",
-          "Convert prospects into active publisher partnerships.",
-          "Deliver quality supply with genuine monetisation potential.",
-          "Build strong relationships that translate into recurring business.",
-          "Contribute directly to Kolorowey's revenue and supply-side expansion.",
-        ],
-      },
-      {
-        title: "Your Growth. Our Ambition.",
-        paragraphs: [
-          "At Kolorowey, you won't just be selling an advertising solution. You will be building relationships, opening new markets and helping shape a growing AdTech business.",
-          "If you are ambitious, persuasive, commercially sharp and excited by the opportunity to build something meaningful, we want to hear from you.",
-          "Join Kolorowey. Build Partnerships. Create Impact. Grow With Us.",
-        ],
-      },
-    ],
-    applySubject: "Application – Account Executive – Publisher Development & Supply Partnerships",
-    metaTitle: "Account Executive – Publisher Development & Supply Partnerships | Kolorowey Careers",
-    metaDescription: "Build publisher partnerships at Kolorowey across India and international markets. Explore an Account Executive opportunity for professionals with 1–4 years of experience.",
-  },
+
 ];
 
 export const getCareerRole = (slug: string | undefined) =>
