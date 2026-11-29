@@ -5,3 +5,4 @@
 - [x] Reorder Careers roles as requested, remove decorative card-header icons, and verify page consistency.
 - [x] Add Remote location, Remote working model, and Full time engagement to role 01 (Account Executive).
 - [x] Set every Careers role location to India, New Delhi.
+- [x] Show "How to apply" at the top and bottom of the Careers overview and role pages.

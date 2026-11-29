@@ -89,6 +89,25 @@ const CareerRole = () => {
           </div>
         </section>
 
+        <section className="border-b border-border bg-secondary/30 py-10 md:py-12" aria-labelledby="apply-top-title">
+          <div className="container mx-auto flex max-w-7xl flex-col gap-5 px-6 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">How to apply</p>
+              <h2 id="apply-top-title" className="text-xl font-extrabold md:text-2xl">Apply by email.</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">
+                Send your CV or résumé and a brief introduction to{" "}
+                <a className="font-semibold text-foreground underline decoration-accent/50 underline-offset-4" href={getApplicationHref(role)}>{CAREERS_EMAIL}</a>.
+              </p>
+            </div>
+            <Button asChild size="lg" className="w-fit shrink-0 rounded-full group">
+              <a href={getApplicationHref(role)}>
+                Apply now
+                <ArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </a>
+            </Button>
+          </div>
+        </section>
+
         <div className="container mx-auto max-w-7xl px-6">
           {role.introSections?.map((section) => <RoleSection key={section.title} section={section} />)}
           <section className="grid gap-8 border-b border-border py-12 md:grid-cols-[minmax(12rem,0.7fr)_minmax(0,1.3fr)] md:gap-16 md:py-16" aria-labelledby="responsibilities-title">

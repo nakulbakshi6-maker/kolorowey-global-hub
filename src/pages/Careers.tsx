@@ -48,6 +48,25 @@ const Careers = () => (
         </div>
       </section>
 
+      <section className="border-b border-border py-10 md:py-12" aria-labelledby="how-to-apply-title">
+        <div className="container mx-auto flex max-w-7xl flex-col gap-5 px-6 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">How to apply</p>
+            <h2 id="how-to-apply-title" className="text-xl font-extrabold md:text-2xl">Apply by email.</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">
+              Send your CV or résumé and a brief introduction to{" "}
+              <a className="font-semibold text-foreground underline decoration-accent/50 underline-offset-4" href={`mailto:${CAREERS_EMAIL}`}>{CAREERS_EMAIL}</a>.
+            </p>
+          </div>
+          <Button asChild variant="outline" size="lg" className="w-fit shrink-0 rounded-full group">
+            <a href={`mailto:${CAREERS_EMAIL}`}>
+              Email Kolorowey People
+              <ArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </a>
+          </Button>
+        </div>
+      </section>
+
       <section id="open-roles" className="scroll-mt-32 py-16 md:py-24" aria-labelledby="open-roles-title">
         <div className="container mx-auto max-w-7xl px-6">
           <div className="mb-10 flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
@@ -125,11 +144,12 @@ const Careers = () => (
       <section className="border-y border-border bg-secondary/30 py-14 md:py-20" aria-labelledby="open-application-title">
         <div className="container mx-auto flex max-w-7xl flex-col gap-6 px-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">Kolorowey People</p>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">How to apply</p>
             <h2 id="open-application-title" className="text-2xl font-extrabold md:text-3xl">Don’t see the right role?</h2>
             <p className="mt-2 text-muted-foreground">
               Introduce yourself at <a className="font-semibold text-foreground underline decoration-accent/50 underline-offset-4" href={`mailto:${CAREERS_EMAIL}`}>{CAREERS_EMAIL}</a>.
             </p>
+            <p className="mt-3 text-sm font-semibold text-foreground">Kolorowey People</p>
           </div>
           <Button asChild variant="outline" size="lg" className="w-fit rounded-full">
             <a href={`mailto:${CAREERS_EMAIL}`}>
