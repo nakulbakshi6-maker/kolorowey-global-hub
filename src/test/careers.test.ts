@@ -39,11 +39,11 @@ describe("Careers listings", () => {
     expect(getCareerRole("account-executive-publisher-development-supply-partnerships")?.experience).toBe("1–4 years");
   });
 
-  it("does not invent location, working model, or engagement for the new opening", () => {
+  it("lists the supplied location, working model, and engagement for the Account Executive opening", () => {
     const role = getCareerRole("account-executive-publisher-development-supply-partnerships");
     expect(role).toBeDefined();
-    expect(role?.location).toBeUndefined();
-    expect(role?.workingModel).toBeUndefined();
-    expect(role?.engagement).toBeUndefined();
+    expect(role?.location).toBe("Remote");
+    expect(role?.workingModel).toBe("Remote");
+    expect(role?.engagement).toBe("Full time");
   });
 });

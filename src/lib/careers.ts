@@ -29,6 +29,9 @@ export const careerRoles: CareerRole[] = [
   {
     slug: "account-executive-publisher-development-supply-partnerships",
     title: "Account Executive – Publisher Development & Supply Partnerships",
+    location: "Remote",
+    workingModel: "Remote",
+    engagement: "Full time",
     experience: "1–4 years",
     tagline: "Build Partnerships. Unlock Publisher Revenue. Drive the Next Phase of AdTech Growth.",
     summary:
