@@ -60,7 +60,7 @@ const Careers = () => (
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {careerRoles.map((role, index) => (
               <motion.article
                 key={role.slug}
