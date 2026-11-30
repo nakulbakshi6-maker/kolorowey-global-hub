@@ -62,6 +62,24 @@ describe("Careers listings", () => {
     );
   });
 
+  it("uses the supplied Bookkeeper job details", () => {
+    const role = getCareerRole("bookkeeper");
+    expect(role).toBeDefined();
+    expect(role?.responsibilities).toHaveLength(6);
+    expect(role?.requirements).toHaveLength(6);
+    expect(role?.summary).toContain(
+      "Kolorowey is looking for a detail-oriented Bookkeeper to manage day-to-day accounting for its India operations and international client transactions.",
+    );
+    expect(role?.responsibilities).toContain(
+      "Support GST, TDS, RBI, FEMA, withholding, and statutory reporting requirements.",
+    );
+    expect(role?.requirements).toContain("Strong Excel skills, including pivot tables and lookups.");
+    expect(role?.additionalSections?.[0]?.title).toBe("Compensation");
+    expect(role?.additionalSections?.[0]?.paragraphs?.[0]).toBe(
+      "Competitive salary and benefits aligned with experience; details will be discussed during interviews.",
+    );
+  });
+
   it("lists India, New Delhi as the location for every opening", () => {
     expect(careerRoles.map((role) => role.location)).toEqual([
       "India, New Delhi",

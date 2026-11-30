@@ -7,3 +7,4 @@
 - [x] Set every Careers role location to India, New Delhi.
 - [x] Show "How to apply" at the top and bottom of the Careers overview and role pages.
 - [x] Update the Ad Operations Specialist job details from the supplied description.
+- [x] Update the Bookkeeper job details from the supplied description.
