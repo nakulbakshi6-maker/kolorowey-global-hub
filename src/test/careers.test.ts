@@ -80,6 +80,23 @@ describe("Careers listings", () => {
     );
   });
 
+  it("uses the supplied Legal Counsel job details", () => {
+    const role = getCareerRole("legal-counsel-adtech-commercial-data-privacy");
+    expect(role).toBeDefined();
+    expect(role?.responsibilities).toHaveLength(7);
+    expect(role?.requirements).toHaveLength(5);
+    expect(role?.summary).toContain(
+      "Kolorowey is seeking a commercially minded Legal Counsel to advise its leadership, product, sales, and AdOps teams.",
+    );
+    expect(role?.responsibilities).toContain(
+      "Guide privacy and data practices under applicable frameworks, including India’s DPDP Act, GDPR, and CCPA.",
+    );
+    expect(role?.requirements).toContain(
+      "Experience supporting a startup or high-growth company is strongly preferred.",
+    );
+    expect(role?.experience).toBeUndefined();
+  });
+
   it("lists India, New Delhi as the location for every opening", () => {
     expect(careerRoles.map((role) => role.location)).toEqual([
       "India, New Delhi",
