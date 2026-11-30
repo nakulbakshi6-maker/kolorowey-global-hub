@@ -46,6 +46,22 @@ describe("Careers listings", () => {
     expect(role?.engagement).toBe("Full time");
   });
 
+  it("uses the supplied Ad Operations Specialist job details", () => {
+    const role = getCareerRole("ad-operations-specialist-supply-side");
+    expect(role).toBeDefined();
+    expect(role?.responsibilities).toHaveLength(6);
+    expect(role?.requirements).toHaveLength(7);
+    expect(role?.responsibilities).toContain(
+      "Manage publisher inventory from onboarding and trafficking through performance monitoring.",
+    );
+    expect(role?.requirements).toContain(
+      "Strong knowledge of OpenRTB, header bidding, SSPs, DSPs, PMP deals, auction mechanics, and supply path optimization.",
+    );
+    expect(role?.requirementNote).toBe(
+      "Include relevant AdOps experience and the platforms or integrations you’ve worked with.",
+    );
+  });
+
   it("lists India, New Delhi as the location for every opening", () => {
     expect(careerRoles.map((role) => role.location)).toEqual([
       "India, New Delhi",
