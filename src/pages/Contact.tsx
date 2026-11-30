@@ -312,7 +312,7 @@ const Contact = () => {
                   </div>
 
                   {/* Monthly Traffic (for Publishers) */}
-                  {(formData.companyType === "publisher" || formData.companyType === "agency") && (
+                  {formData.companyType === "publisher" && (
                     <motion.div
                       className="space-y-2"
                       initial={{ opacity: 0, height: 0 }}
