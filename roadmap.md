@@ -9,3 +9,5 @@
 - [x] Update the Ad Operations Specialist job details from the supplied description.
 - [x] Update the Bookkeeper job details from the supplied description.
 - [x] Update the Legal Counsel job details from the supplied description.
+
+- [x] Black Friday playbook landing page at /campaign-landing-page (unlinked)

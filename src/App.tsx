@@ -15,6 +15,7 @@ import Terms from "./pages/Terms";
 import DPA from "./pages/DPA";
 import Careers from "./pages/Careers";
 import CareerRole from "./pages/CareerRole";
+import BlackFridayPlaybook from "./pages/BlackFridayPlaybook";
 import ScrollToTop from "./components/ScrollToTop";
 import CookieConsent from "./components/CookieConsent";
 import { FestiveAmbience, FestivePopup } from "./components/Festive";
@@ -40,6 +41,7 @@ const App = () => (
           <Route path="/dpa" element={<DPA />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/careers/:slug" element={<CareerRole />} />
+          <Route path="/campaign-landing-page" element={<BlackFridayPlaybook />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
