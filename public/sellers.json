@@ -587,6 +587,13 @@
       "name": "Mogo",
       "seller_type": "INTERMEDIARY",
       "domain": "mogo.ltd" 
+    },
+    {
+       "seller_id": "1135",
+      "name": "gadgets360",
+      "seller_type": "PUBLISHER",
+      "domain": "gadgets360.com" 
+      
     }
   ]
 }
