@@ -593,6 +593,12 @@
       "name": "gadgets360",
       "seller_type": "PUBLISHER",
       "domain": "gadgets360.com" 
+      },
+    {
+       "seller_id": "1148",
+      "name": "lifeVista Tv",
+      "seller_type": "PUBLISHER",
+      "domain": "lifevistatv.com" 
       
     }
   ]
