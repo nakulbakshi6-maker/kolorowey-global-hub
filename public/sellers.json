@@ -605,6 +605,12 @@
       "name": "24h.com.vn",
       "seller_type": "PUBLISHER",
       "domain": "24h.com.vn" 
+      },
+    {
+       "seller_id": "1167",
+      "name": "Playground",
+      "seller_type": "PUBLISHER",
+      "domain": "playground-glt.netlify.app" 
       
     }
   ]
