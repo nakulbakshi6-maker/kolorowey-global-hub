@@ -598,7 +598,13 @@
        "seller_id": "1148",
       "name": "lifeVista Tv",
       "seller_type": "PUBLISHER",
-      "domain": "lifevistatv.com" 
+      "domain": "lifevistatv.com"
+     },
+    {
+       "seller_id": "1166",
+      "name": "24h.com.vn",
+      "seller_type": "PUBLISHER",
+      "domain": "24h.com.vn" 
       
     }
   ]
