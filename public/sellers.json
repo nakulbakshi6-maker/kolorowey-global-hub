@@ -611,6 +611,12 @@
       "name": "Playground",
       "seller_type": "PUBLISHER",
       "domain": "playground-glt.netlify.app" 
+       },
+    {
+       "seller_id": "1154",
+      "name": "GameLab Tv",
+      "seller_type": "PUBLISHER",
+      "domain": "gamelabtv.com" 
       
     }
   ]
