@@ -565,10 +565,10 @@
       "domain": "eauctionindia.com"
     },
     {
-       "seller_id": "1098",
+      "seller_id": "1098",
       "name": "Admile",
       "seller_type": "INTERMEDIARY",
-      "domain": "admile.com"    
+      "domain": "admile.com"
     },
     {
       "seller_id": "1097",
@@ -577,78 +577,76 @@
       "domain": "airtelxstream.in"
     },
     {
-       "seller_id": "1105",
+      "seller_id": "1105",
       "name": "Nuclion",
       "seller_type": "INTERMEDIARY",
-      "domain": "nuclion.io" 
+      "domain": "nuclion.io"
     },
     {
-       "seller_id": "1103",
+      "seller_id": "1103",
       "name": "Mogo",
       "seller_type": "INTERMEDIARY",
-      "domain": "mogo.ltd" 
+      "domain": "mogo.ltd"
     },
     {
-       "seller_id": "1135",
+      "seller_id": "1135",
       "name": "gadgets360",
       "seller_type": "PUBLISHER",
-      "domain": "gadgets360.com" 
-      },
+      "domain": "gadgets360.com"
+    },
     {
-       "seller_id": "1148",
+      "seller_id": "1148",
       "name": "lifeVista Tv",
       "seller_type": "PUBLISHER",
       "domain": "lifevistatv.com"
-     },
+    },
     {
-       "seller_id": "1166",
+      "seller_id": "1166",
       "name": "24h.com.vn",
       "seller_type": "PUBLISHER",
-      "domain": "24h.com.vn" 
-      },
+      "domain": "24h.com.vn"
+    },
     {
-       "seller_id": "1167",
+      "seller_id": "1167",
       "name": "Playground",
       "seller_type": "PUBLISHER",
-      "domain": "playground-glt.netlify.app" 
-       },
+      "domain": "playground-glt.netlify.app"
+    },
     {
-       "seller_id": "1154",
+      "seller_id": "1154",
       "name": "GameLab Tv",
       "seller_type": "PUBLISHER",
-      "domain": "gamelabtv.com" 
-      },
-   {
+      "domain": "gamelabtv.com"
+    },
+    {
       "seller_id": "1168",
-     "name": "Los Andes",
-     "seller_type": "PUBLISHER",
-     "domain": "losandes.com.ar"
-     },
-  {
-     "seller_id": "1169",
-    "name": "Diario de Cuyo",
-    "seller_type": "PUBLISHER",
-    "domain": "diariodecuyo.com.ar"
-     },
-  {
-     "seller_id": "1170",
-    "name": "MDZ Online",
-    "seller_type": "PUBLISHER",
-    "domain": "mdzol.com"
-     },
-  {
-     "seller_id": "1171",
-    "name": "QueVer",
-    "seller_type": "PUBLISHER",
-    "domain": "quever.news"
-     },
-  {
-     "seller_id": "1172",
-    "name": "MDTech",
-    "seller_type": "PUBLISHER",
-    "domain": "mdtech.news"
-}
-      
+      "name": "Los Andes",
+      "seller_type": "PUBLISHER",
+      "domain": "losandes.com.ar"
+    },
+    {
+      "seller_id": "1169",
+      "name": "Diario de Cuyo",
+      "seller_type": "PUBLISHER",
+      "domain": "diariodecuyo.com.ar"
+    },
+    {
+      "seller_id": "1170",
+      "name": "MDZ Online",
+      "seller_type": "PUBLISHER",
+      "domain": "mdzol.com"
+    },
+    {
+      "seller_id": "1171",
+      "name": "QueVer",
+      "seller_type": "PUBLISHER",
+      "domain": "quever.news"
+    },
+    {
+      "seller_id": "1172",
+      "name": "MDTech",
+      "seller_type": "PUBLISHER",
+      "domain": "mdtech.news"
     }
   ]
 }
