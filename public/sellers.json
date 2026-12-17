@@ -617,6 +617,37 @@
       "name": "GameLab Tv",
       "seller_type": "PUBLISHER",
       "domain": "gamelabtv.com" 
+      },
+      {
+    "seller_id": "1168",
+    "name": "Los Andes",
+    "seller_type": "PUBLISHER",
+    "domain": "losandes.com.ar"
+  },
+  {
+    "seller_id": "1169",
+    "name": "Diario de Cuyo",
+    "seller_type": "PUBLISHER",
+    "domain": "diariodecuyo.com.ar"
+  },
+  {
+    "seller_id": "1170",
+    "name": "MDZ Online",
+    "seller_type": "PUBLISHER",
+    "domain": "mdzol.com"
+  },
+  {
+    "seller_id": "1171",
+    "name": "QueVer",
+    "seller_type": "PUBLISHER",
+    "domain": "quever.news"
+  },
+  {
+    "seller_id": "1172",
+    "name": "MDTech",
+    "seller_type": "PUBLISHER",
+    "domain": "mdtech.news"
+}
       
     }
   ]
