@@ -24,6 +24,18 @@
     --gradient-festive: linear-gradient(90deg, hsl(var(--festive-ochre)), hsl(var(--festive-magenta)));
     --festive-paper: radial-gradient(ellipse at 0% 9%, hsl(var(--festive-edge) / 0.65), transparent 32%), radial-gradient(ellipse at 100% 7%, hsl(var(--festive-edge) / 0.62), transparent 32%), radial-gradient(ellipse at 0% 95%, hsl(var(--festive-edge) / 0.48), transparent 35%), radial-gradient(ellipse at 100% 93%, hsl(var(--festive-edge) / 0.62), transparent 34%);
     --shadow-festive-button: 0 12px 20px -5px hsl(var(--primary) / 0.32);
+
+    /* Christmas & New Year 2026–27 tokens */
+    --xmas-ivory: 40 42% 97%;
+    --xmas-pearl: 40 30% 92%;
+    --xmas-evergreen: 158 42% 21%;
+    --xmas-evergreen-soft: 158 26% 38%;
+    --xmas-gold: 41 58% 58%;
+    --xmas-gold-soft: 42 62% 76%;
+    --gradient-xmas-gold: linear-gradient(90deg, hsl(36 40% 56%), hsl(42 58% 76%) 50%, hsl(34 36% 52%));
+    --gradient-xmas-deep: linear-gradient(90deg, hsl(158 42% 21%), hsl(158 30% 34%));
+    --xmas-paper: radial-gradient(circle at 6% 10%, hsl(40 55% 90% / 0.85), transparent 16%), radial-gradient(circle at 94% 14%, hsl(40 55% 90% / 0.8), transparent 15%), radial-gradient(circle at 14% 62%, hsl(42 60% 88% / 0.7), transparent 12%), radial-gradient(circle at 88% 58%, hsl(42 60% 88% / 0.7), transparent 12%), radial-gradient(circle at 26% 88%, hsl(40 55% 90% / 0.65), transparent 14%), radial-gradient(circle at 72% 92%, hsl(40 55% 90% / 0.65), transparent 14%), radial-gradient(ellipse at 50% 40%, hsl(40 70% 96% / 0.9), transparent 60%);
+
     /* Clean white base */
     --background: 0 0% 100%;
     --foreground: 230 35% 18%;
@@ -459,4 +471,38 @@ html.festive .festive-pill {
 @media (prefers-reduced-motion: reduce) {
   .festive-switch-thumb { transition: none; }
   .festive-light { animation: none; transform: none !important; opacity: 0.5 !important; }
+}
+
+/* Christmas & New Year 2026–27 ambience (auto-off after 2 January 2027 IST) */
+html.festive.christmas { --background: var(--xmas-ivory); --secondary: 40 30% 95%; }
+html.festive.christmas body { background-image: var(--xmas-paper); }
+html.festive.christmas .festive-hero { background-image: var(--xmas-paper); }
+html.festive.christmas .bg-card { box-shadow: 0 0 0 1px hsl(var(--xmas-gold) / 0.22), 0 10px 32px -14px hsl(var(--xmas-evergreen) / 0.22); }
+html.festive.christmas .festive-pill { background: hsl(var(--xmas-evergreen)); color: hsl(var(--primary-foreground)); }
+html.festive.christmas .festive-gradient-text {
+  background: var(--gradient-xmas-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.festive.christmas .hero-content .gradient-text { background-image: var(--gradient-xmas-deep); }
+html.festive.christmas .xmas-emphasis { color: hsl(var(--xmas-evergreen)); }
+html.festive.christmas .festive-light { background: hsl(var(--xmas-gold-soft) / 0.85); box-shadow: 0 0 10px hsl(var(--xmas-gold) / 0.5); }
+html.festive.christmas .festive-switch[aria-checked="true"],
+html.festive.christmas .festive-switch[aria-checked="true"]:hover {
+  background: hsl(var(--xmas-evergreen));
+  border-color: hsl(var(--xmas-evergreen));
+}
+
+.xmas-garland { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.xmas-garland svg { position: absolute; top: 0; width: 380px; height: 380px; }
+.xmas-garland-left { left: -18px; }
+.xmas-garland-right { right: -18px; transform: scaleX(-1); }
+.xmas-ambience { background: linear-gradient(90deg, hsl(var(--xmas-pearl) / 0.5), transparent 24%, transparent 76%, hsl(var(--xmas-pearl) / 0.5)); }
+
+@media (max-width: 767px) {
+  .xmas-garland svg { width: 190px; height: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-garland svg { animation: none; }
 }

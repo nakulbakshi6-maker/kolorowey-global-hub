@@ -3,10 +3,10 @@ import { ArrowRight, Zap, Globe, Clock, TrendingUp, Calendar } from "lucide-reac
 import { motion, useScroll, useTransform, useMotionValue, useSpring, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { useFestive } from "@/lib/festive";
-import { FestiveRangoli } from "@/components/Festive";
+import { FestiveRangoli, ChristmasGarland } from "@/components/Festive";
 
 const Hero = () => {
-  const { on: festiveOn } = useFestive();
+  const { on: festiveOn, theme } = useFestive();
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -69,7 +69,7 @@ const Hero = () => {
 
   return (
     <section ref={containerRef} className={`relative min-h-screen flex items-center justify-center overflow-hidden bg-background pt-32 md:pt-40 pb-20 ${festiveOn ? "festive-hero" : ""}`}>
-      {festiveOn && <FestiveRangoli />}
+      {festiveOn && (theme === "christmas" ? <ChristmasGarland /> : <FestiveRangoli />)}
       
       {/* === CURSOR GLOW EFFECT === */}
       <motion.div
@@ -283,7 +283,7 @@ const Hero = () => {
         >
           {festiveOn ? (
             <span className="festive-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold">
-              Festive Season 2026 • Q4 Ready
+              {theme === "christmas" ? "Christmas & New Year 2026–27" : "Festive Season 2026 • Q4 Ready"}
             </span>
           ) : (
             <span className="shimmer-badge">
@@ -323,7 +323,7 @@ const Hero = () => {
         >
           Connect publishers, advertisers, and platforms through a single 
           enterprise-grade infrastructure.{" "}
-          <span className="text-accent font-semibold">
+          <span className={`font-semibold ${festiveOn && theme === "christmas" ? "xmas-emphasis" : "text-accent"}`}>
             Beyond the walled gardens.
           </span>
         </motion.p>
@@ -394,7 +394,9 @@ const Hero = () => {
               icon: Globe,
               color: "hsl(45 90% 50%)"
             },
-          ].map((stat, i) => (
+          ].map((stat, i) => {
+            const color = festiveOn && theme === "christmas" ? "hsl(var(--xmas-gold))" : stat.color;
+            return (
             <motion.div 
               key={stat.label}
               ref={stat.counter.ref}
@@ -408,8 +410,8 @@ const Hero = () => {
               <motion.div
                 className="mx-auto mb-3 w-10 h-10 rounded-xl flex items-center justify-center"
                 style={{ 
-                  background: `linear-gradient(135deg, ${stat.color}20, ${stat.color}10)`,
-                  border: `1px solid ${stat.color}30`
+                  background: `linear-gradient(135deg, ${color}20, ${color}10)`,
+                  border: `1px solid ${color}30`
                 }}
                 animate={{ 
                   rotate: [0, 5, -5, 0],
@@ -419,7 +421,7 @@ const Hero = () => {
               >
                 <stat.icon 
                   className="w-5 h-5" 
-                  style={{ color: stat.color }}
+                  style={{ color }}
                 />
               </motion.div>
               
@@ -443,7 +445,7 @@ const Hero = () => {
                 {stat.label}
                 <motion.div 
                   className="absolute -bottom-1 left-1/2 h-0.5 rounded-full"
-                  style={{ background: stat.color }}
+                  style={{ background: color }}
                   initial={{ width: 0, x: '-50%' }}
                   whileHover={{ width: '100%' }}
                   transition={{ duration: 0.3 }}
@@ -454,12 +456,13 @@ const Hero = () => {
               <motion.div
                 className="absolute inset-0 -z-10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 style={{
-                  background: `radial-gradient(circle, ${stat.color}15 0%, transparent 70%)`,
+                  background: `radial-gradient(circle, ${color}15 0%, transparent 70%)`,
                   filter: 'blur(20px)',
                 }}
               />
             </motion.div>
-          ))}
+            );
+          })}
         </motion.div>
 
         {/* Floating decorative elements */}

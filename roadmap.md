@@ -11,3 +11,4 @@
 - [x] Update the Legal Counsel job details from the supplied description.
 
 - [x] Black Friday playbook landing page at /campaign-landing-page (unlinked)
+- [x] Push the approved White Christmas mockup live as the festive theme, with auto-rollback on 2 January 2027.
