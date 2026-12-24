@@ -29,12 +29,14 @@
     --xmas-ivory: 40 42% 97%;
     --xmas-pearl: 40 30% 92%;
     --xmas-evergreen: 158 42% 21%;
+    --xmas-evergreen-deep: 158 44% 14%;
+    --xmas-evergreen-light: 152 24% 44%;
     --xmas-evergreen-soft: 158 26% 38%;
     --xmas-gold: 41 58% 58%;
     --xmas-gold-soft: 42 62% 76%;
     --gradient-xmas-gold: linear-gradient(90deg, hsl(36 40% 56%), hsl(42 58% 76%) 50%, hsl(34 36% 52%));
     --gradient-xmas-deep: linear-gradient(90deg, hsl(158 42% 21%), hsl(158 30% 34%));
-    --xmas-paper: radial-gradient(circle at 6% 10%, hsl(40 55% 90% / 0.85), transparent 16%), radial-gradient(circle at 94% 14%, hsl(40 55% 90% / 0.8), transparent 15%), radial-gradient(circle at 14% 62%, hsl(42 60% 88% / 0.7), transparent 12%), radial-gradient(circle at 88% 58%, hsl(42 60% 88% / 0.7), transparent 12%), radial-gradient(circle at 26% 88%, hsl(40 55% 90% / 0.65), transparent 14%), radial-gradient(circle at 72% 92%, hsl(40 55% 90% / 0.65), transparent 14%), radial-gradient(ellipse at 50% 40%, hsl(40 70% 96% / 0.9), transparent 60%);
+    --xmas-paper: radial-gradient(circle at 4% 6%, hsl(40 62% 92% / 0.95), transparent 11%), radial-gradient(circle at 11% 17%, hsl(42 66% 90% / 0.8), transparent 7%), radial-gradient(circle at 96% 9%, hsl(40 62% 92% / 0.9), transparent 11%), radial-gradient(circle at 89% 20%, hsl(42 66% 90% / 0.75), transparent 7%), radial-gradient(circle at 6% 42%, hsl(42 62% 89% / 0.7), transparent 8%), radial-gradient(circle at 94% 47%, hsl(42 62% 89% / 0.7), transparent 8%), radial-gradient(circle at 15% 68%, hsl(40 58% 90% / 0.65), transparent 9%), radial-gradient(circle at 85% 72%, hsl(40 58% 90% / 0.65), transparent 9%), radial-gradient(circle at 26% 88%, hsl(40 56% 91% / 0.6), transparent 10%), radial-gradient(circle at 72% 92%, hsl(40 56% 91% / 0.6), transparent 10%), radial-gradient(circle at 46% 30%, hsl(44 70% 94% / 0.55), transparent 6%), radial-gradient(circle at 62% 56%, hsl(44 70% 94% / 0.5), transparent 5%), radial-gradient(circle at 33% 50%, hsl(44 70% 95% / 0.45), transparent 4%), radial-gradient(circle at 78% 34%, hsl(44 70% 95% / 0.45), transparent 4%), radial-gradient(ellipse at 50% 40%, hsl(40 70% 97% / 0.9), transparent 62%);
 
     /* Clean white base */
     --background: 0 0% 100%;
@@ -495,9 +497,9 @@ html.festive.christmas .festive-switch[aria-checked="true"]:hover {
 }
 
 .xmas-garland { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.xmas-garland svg { position: absolute; top: 0; width: 380px; height: 380px; }
-.xmas-garland-left { left: -18px; }
-.xmas-garland-right { right: -18px; transform: scaleX(-1); }
+.xmas-garland svg { position: absolute; top: -46px; width: 350px; height: 350px; }
+.xmas-garland-left { left: -26px; }
+.xmas-garland-right { right: -26px; transform: scaleX(-1); }
 .xmas-ambience { background: linear-gradient(90deg, hsl(var(--xmas-pearl) / 0.5), transparent 24%, transparent 76%, hsl(var(--xmas-pearl) / 0.5)); }
 
 @media (max-width: 767px) {
