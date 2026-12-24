@@ -12,3 +12,4 @@
 
 - [x] Black Friday playbook landing page at /campaign-landing-page (unlinked)
 - [x] Push the approved White Christmas mockup live as the festive theme, with auto-rollback on 2 January 2027.
+- [x] Replace the odd-looking pine boughs with hanging pearl ornaments on gold threads.

@@ -154,280 +154,84 @@ export const FestiveRangoli = () => (
   </div>
 );
 
-type Pt = [number, number];
-
-// A bough entering from the top corner and sweeping down toward the page centre.
-const BRANCH_P0: Pt = [-16, 0];
-const BRANCH_P1: Pt = [118, 44];
-const BRANCH_P2: Pt = [278, 186];
-
-const BRANCH_PATH = `M${BRANCH_P0[0]} ${BRANCH_P0[1]} Q${BRANCH_P1[0]} ${BRANCH_P1[1]} ${BRANCH_P2[0]} ${BRANCH_P2[1]}`;
-
-const branchPoint = (t: number): Pt => {
-  const mt = 1 - t;
-  return [
-    mt * mt * BRANCH_P0[0] + 2 * mt * t * BRANCH_P1[0] + t * t * BRANCH_P2[0],
-    mt * mt * BRANCH_P0[1] + 2 * mt * t * BRANCH_P1[1] + t * t * BRANCH_P2[1],
-  ];
-};
-
-const branchAngle = (t: number): number => {
-  const mt = 1 - t;
-  return Math.atan2(
-    2 * mt * (BRANCH_P1[1] - BRANCH_P0[1]) + 2 * t * (BRANCH_P2[1] - BRANCH_P1[1]),
-    2 * mt * (BRANCH_P1[0] - BRANCH_P0[0]) + 2 * t * (BRANCH_P2[0] - BRANCH_P1[0]),
-  );
-};
-
-// Deterministic pseudo-randomness so the bough renders identically on every load.
-const makeRandom = (seed: number) => {
-  let s = seed % 2147483647;
-  if (s <= 0) s += 2147483646;
-  return () => {
-    s = (s * 16807) % 2147483647;
-    return (s - 1) / 2147483646;
-  };
-};
-
-type Needle = { d: string; w: number };
-
-const needleLayer = (
-  count: number,
-  seed: number,
-  lenBase: number,
-  lenTaper: number,
-  spreadBase: number,
-  spreadTaper: number,
-  widthBase: number,
-  widthTaper: number,
-  sweep: number,
-): Needle[] => {
-  const random = makeRandom(seed);
-  const out: Needle[] = [];
-  for (let i = 0; i < count; i++) {
-    const t = Math.min(0.98, Math.max(0.02, 0.02 + (i / (count - 1)) * 0.96 + (random() - 0.5) * 0.03));
-    const [x, y] = branchPoint(t);
-    const a = branchAngle(t);
-    const len = lenBase * (1 - t * lenTaper) * (0.7 + random() * 0.6);
-    const spread = spreadBase - t * spreadTaper + (random() - 0.5) * 0.24;
-    const w = Math.max(0.5, widthBase - t * widthTaper);
-    for (const side of [-1, 1]) {
-      const ang = a + side * spread;
-      const tipX = x + Math.cos(ang) * len;
-      const tipY = y + Math.sin(ang) * len;
-      // Control point pulled back toward the root so every needle sweeps backward.
-      const mx = (x + tipX) / 2 - Math.cos(a) * len * sweep;
-      const my = (y + tipY) / 2 - Math.sin(a) * len * sweep;
-      out.push({
-        d: `M${x.toFixed(1)} ${y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`,
-        w,
-      });
-    }
-  }
-  return out;
-};
-
-const branchNormal = (t: number): Pt => {
-  const a = branchAngle(t) + Math.PI / 2;
-  return [Math.cos(a), Math.sin(a)];
-};
-
-// A tapered solid mass along the curve, so the bough reads as dense foliage rather than loose spikes.
-const boughBody = (halfWidth: (t: number) => number, steps = 34): string => {
-  const top: string[] = [];
-  const bottom: string[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const t = 0.02 + (i / steps) * 0.96;
-    const [x, y] = branchPoint(t);
-    const [nx, ny] = branchNormal(t);
-    const w = halfWidth(t);
-    top.push(`${(x + nx * w).toFixed(1)} ${(y + ny * w).toFixed(1)}`);
-    bottom.push(`${(x - nx * w).toFixed(1)} ${(y - ny * w).toFixed(1)}`);
-  }
-  return `M${top.join(" L")} L${bottom.reverse().join(" L")} Z`;
-};
-
-const BOUGH_BODY = boughBody((t) => 26 * (1 - t * 0.8) * (0.9 + 0.12 * Math.sin(t * 22)));
+// ---------- Christmas & New Year: hanging pearl ornaments ----------
 
 const BaubleEtching = ({ cx, cy, r }: { cx: number; cy: number; r: number }) => (
-  <g stroke="hsl(var(--xmas-gold))" strokeWidth="1" strokeLinecap="round" opacity="0.7">
+  <g stroke="hsl(var(--xmas-gold))" strokeWidth="1.3" strokeLinecap="round" opacity="0.6">
     {[0, 60, 120].map((a) => (
       <g key={a} transform={`rotate(${a} ${cx} ${cy})`}>
-        <line x1={cx} y1={cy - r * 0.66} x2={cx} y2={cy + r * 0.66} />
-        <line x1={cx} y1={cy - r * 0.38} x2={cx - r * 0.22} y2={cy - r * 0.56} />
-        <line x1={cx} y1={cy - r * 0.38} x2={cx + r * 0.22} y2={cy - r * 0.56} />
-        <line x1={cx} y1={cy + r * 0.38} x2={cx - r * 0.22} y2={cy + r * 0.56} />
-        <line x1={cx} y1={cy + r * 0.38} x2={cx + r * 0.22} y2={cy + r * 0.56} />
+        <line x1={cx} y1={cy - r * 0.62} x2={cx} y2={cy + r * 0.62} />
+        <line x1={cx} y1={cy - r * 0.34} x2={cx - r * 0.2} y2={cy - r * 0.5} />
+        <line x1={cx} y1={cy - r * 0.34} x2={cx + r * 0.2} y2={cy - r * 0.5} />
+        <line x1={cx} y1={cy + r * 0.34} x2={cx - r * 0.2} y2={cy + r * 0.5} />
+        <line x1={cx} y1={cy + r * 0.34} x2={cx + r * 0.2} y2={cy + r * 0.5} />
       </g>
     ))}
   </g>
 );
 
-const PineBranch = ({ id }: { id: string }) => {
-  const back = useMemo(
-    () => needleLayer(80, 11, 48, 0.5, 1.5, 0.26, 2.9, 1.1, 0.22),
-    [],
-  );
-  const mid = useMemo(
-    () => needleLayer(70, 77, 36, 0.46, 1.12, 0.22, 2.2, 0.8, 0.18),
-    [],
-  );
-  const front = useMemo(
-    () => needleLayer(58, 313, 25, 0.42, 0.82, 0.18, 1.6, 0.55, 0.14),
-    [],
-  );
+const PearlBauble = ({ id, size }: { id: string; size: number }) => (
+  <svg
+    viewBox="0 0 100 120"
+    width={size}
+    height={size * 1.2}
+    fill="none"
+    aria-hidden
+    className="xmas-bauble"
+  >
+    <defs>
+      <radialGradient id={`${id}-pearl`} cx="34%" cy="26%" r="84%">
+        <stop offset="0%" stopColor="hsl(40 55% 99%)" />
+        <stop offset="40%" stopColor="hsl(40 34% 92%)" />
+        <stop offset="74%" stopColor="hsl(38 26% 82%)" />
+        <stop offset="100%" stopColor="hsl(36 22% 68%)" />
+      </radialGradient>
+      <linearGradient id={`${id}-cap`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="hsl(44 66% 82%)" />
+        <stop offset="52%" stopColor="hsl(40 56% 58%)" />
+        <stop offset="100%" stopColor="hsl(36 46% 42%)" />
+      </linearGradient>
+      <filter id={`${id}-glow`} x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="3" />
+      </filter>
+    </defs>
+    <rect x="43" y="9" width="14" height="13" rx="4" fill={`url(#${id}-cap)`} />
+    <circle cx="50" cy="68" r="40" fill={`url(#${id}-pearl)`} />
+    <circle cx="50" cy="68" r="40" fill="none" stroke="hsl(var(--xmas-gold) / 0.4)" strokeWidth="1.2" />
+    <BaubleEtching cx={50} cy={68} r={40} />
+    <ellipse cx="36" cy="52" rx="12" ry="7" fill="hsl(0 0% 100%)" opacity="0.85" filter={`url(#${id}-glow)`} />
+  </svg>
+);
 
-  const snow = useMemo(() => {
-    const random = makeRandom(9137);
-    return [0.04, 0.13, 0.22, 0.31, 0.4, 0.49, 0.58, 0.67, 0.76, 0.85, 0.93].map((t) => {
-      const [x, y] = branchPoint(t);
-      const r = 46 - t * 24;
-      return {
-        x,
-        y: y - 16 - t * 7,
-        rx: r * (0.85 + random() * 0.4),
-        ry: r * 0.78 * (0.8 + random() * 0.5),
-      };
-    });
-  }, []);
+type Ornament = { left: number; drop: number; size: number; delay: number; inner?: boolean; outer?: boolean };
 
-  const baubles = useMemo(
-    () =>
-      [
-        { t: 0.26, drop: 150, r: 34 },
-        { t: 0.62, drop: 206, r: 21 },
-      ].map((b) => {
-        const [x, y] = branchPoint(b.t);
-        return { x, y, cy: y + b.drop, r: b.r };
-      }),
-    [],
-  );
-
-  return (
-    <g>
-      {/* Foliage mass */}
-      <path d={BOUGH_BODY} fill="hsl(var(--xmas-evergreen-deep))" opacity="0.95" />
-
-      {/* Needle layers: dark back, mid evergreen, light front */}
-      <g stroke="hsl(var(--xmas-evergreen-deep))" strokeLinecap="round" fill="none" opacity="0.95">
-        {back.map((n, i) => (
-          <path key={i} d={n.d} strokeWidth={n.w} />
-        ))}
-      </g>
-      <g stroke="hsl(var(--xmas-evergreen))" strokeLinecap="round" fill="none" opacity="0.95">
-        {mid.map((n, i) => (
-          <path key={i} d={n.d} strokeWidth={n.w} />
-        ))}
-      </g>
-      <g stroke="hsl(var(--xmas-evergreen-light))" strokeLinecap="round" fill="none" opacity="0.9">
-        {front.map((n, i) => (
-          <path key={i} d={n.d} strokeWidth={n.w} />
-        ))}
-      </g>
-
-      {/* Stem */}
-      <path d={BRANCH_PATH} stroke="hsl(var(--xmas-evergreen-deep))" strokeWidth="4.6" strokeLinecap="round" fill="none" />
-
-      {/* Snow resting on the bough */}
-      <path
-        d={BRANCH_PATH}
-        stroke="hsl(0 0% 100%)"
-        strokeWidth="10"
-        strokeLinecap="round"
-        fill="none"
-        opacity="0.8"
-        transform="translate(0 -8)"
-        filter={`url(#${id}-snow)`}
-      />
-      <g fill="hsl(0 0% 100%)" filter={`url(#${id}-snow)`} opacity="0.95">
-        {snow.map((s, i) => (
-          <ellipse key={i} cx={s.x} cy={s.y} rx={s.rx} ry={s.ry} />
-        ))}
-      </g>
-      <g fill="hsl(40 40% 99%)" filter={`url(#${id}-snow-soft)`} opacity="0.8">
-        {snow.map((s, i) => (
-          <ellipse key={i} cx={s.x + s.rx * 0.35} cy={s.y - s.ry * 0.5} rx={s.rx * 0.5} ry={s.ry * 0.6} />
-        ))}
-      </g>
-
-      {/* Warm lights caught in the needles */}
-      <g filter={`url(#${id}-soft)`}>
-        {[0.2, 0.44, 0.68, 0.86].map((t, i) => {
-          const [x, y] = branchPoint(t);
-          return <circle key={i} cx={x + 6} cy={y + 12 + i * 3} r={5 - i * 0.6} fill="hsl(42 80% 72%)" opacity="0.75" />;
-        })}
-      </g>
-
-      {/* Hanging pearl baubles */}
-      {baubles.map((b, i) => (
-        <g key={i}>
-          <line
-            x1={b.x}
-            y1={b.y}
-            x2={b.x}
-            y2={b.cy - b.r - 10}
-            stroke="hsl(var(--xmas-gold))"
-            strokeWidth="1.1"
-            opacity="0.9"
-          />
-          <rect
-            x={b.x - b.r * 0.22}
-            y={b.cy - b.r - 12}
-            width={b.r * 0.44}
-            height={12}
-            rx={3}
-            fill={`url(#${id}-cap)`}
-          />
-          <circle cx={b.x} cy={b.cy} r={b.r} fill={`url(#${id}-pearl)`} />
-          <circle cx={b.x} cy={b.cy} r={b.r} fill="none" stroke="hsl(var(--xmas-gold) / 0.4)" strokeWidth="1" />
-          <BaubleEtching cx={b.x} cy={b.cy} r={b.r} />
-          <ellipse
-            cx={b.x - b.r * 0.34}
-            cy={b.cy - b.r * 0.38}
-            rx={b.r * 0.3}
-            ry={b.r * 0.19}
-            fill="hsl(0 0% 100%)"
-            opacity="0.8"
-            filter={`url(#${id}-snow-soft)`}
-          />
-        </g>
-      ))}
-    </g>
-  );
-};
+// Threads hang in the outer bands only, so the logo, nav and centred copy stay clear.
+const ORNAMENTS: Ornament[] = [
+  { left: 3.4, drop: 78, size: 56, delay: 0, outer: true },
+  { left: 9.6, drop: 168, size: 38, delay: 1.4 },
+  { left: 16.2, drop: 116, size: 44, delay: 2.6, inner: true },
+  { left: 23.4, drop: 214, size: 28, delay: 0.8, inner: true },
+  { left: 76.6, drop: 214, size: 28, delay: 2.1, inner: true },
+  { left: 83.8, drop: 116, size: 44, delay: 0.5, inner: true },
+  { left: 90.4, drop: 168, size: 38, delay: 1.8 },
+  { left: 96.6, drop: 78, size: 56, delay: 3, outer: true },
+];
 
 export const ChristmasGarland = () => (
   <div className="xmas-garland" aria-hidden="true">
-    {["left", "right"].map((side) => {
-      const gid = `xmas-${side}`;
-      return (
-        <svg key={side} viewBox="0 0 320 340" className={`xmas-garland-${side}`} fill="none">
-          <defs>
-            <radialGradient id={`${gid}-pearl`} cx="34%" cy="27%" r="82%">
-              <stop offset="0%" stopColor="hsl(40 55% 99%)" />
-              <stop offset="42%" stopColor="hsl(40 38% 94%)" />
-              <stop offset="76%" stopColor="hsl(38 28% 86%)" />
-              <stop offset="100%" stopColor="hsl(36 24% 73%)" />
-            </radialGradient>
-            <linearGradient id={`${gid}-cap`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="hsl(44 66% 80%)" />
-              <stop offset="52%" stopColor="hsl(40 56% 58%)" />
-              <stop offset="100%" stopColor="hsl(36 46% 42%)" />
-            </linearGradient>
-            <filter id={`${gid}-snow`} x="-70%" y="-70%" width="240%" height="240%">
-              <feGaussianBlur stdDeviation="4" />
-            </filter>
-            <filter id={`${gid}-snow-soft`} x="-70%" y="-70%" width="240%" height="240%">
-              <feGaussianBlur stdDeviation="2.4" />
-            </filter>
-            <filter id={`${gid}-soft`} x="-90%" y="-90%" width="280%" height="280%">
-              <feGaussianBlur stdDeviation="4" />
-            </filter>
-          </defs>
-          <PineBranch id={gid} />
-        </svg>
-      );
-    })}
+    <div className="xmas-snow-edge" />
+    {ORNAMENTS.map((o, i) => (
+      <div
+        key={i}
+        className={`xmas-ornament${o.inner ? " xmas-ornament-inner" : ""}${o.outer ? " xmas-ornament-outer" : ""}`}
+        style={{ left: `${o.left}%` }}
+      >
+        <div className="xmas-sway" style={{ animationDelay: `${o.delay}s` }}>
+          <span className="xmas-thread" style={{ height: `${o.drop}px` }} />
+          <PearlBauble id={`xmas-orn-${i}`} size={o.size} />
+        </div>
+      </div>
+    ))}
   </div>
 );
 
