@@ -647,6 +647,12 @@
       "name": "MDTech",
       "seller_type": "PUBLISHER",
       "domain": "mdtech.news"
+      },
+    {
+      "seller_id": "1181",
+      "name": "Quest GameLab",
+      "seller_type": "PUBLISHER",
+      "domain": "questgamelab.com"
     }
   ]
 }
